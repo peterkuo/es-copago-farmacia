@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es" data-region="ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Copago Farmacéutico SNS 2026 en España (RDL 11/2026 y RDL 12/2026 DF1, Art. 102 RDL 1/2015): 6 tramos activos (40%–60% con topes 8,23 €/18,52 €/61,75 €), pensionistas (8,23 €/13,37 €/18,52 €/61,75 €), cícero 4,98 €/envase, MUFACE 30% y ATEP 0% — 100 % offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Copago Farmacéutico SNS y Topes Mensuales 2026 (España)">
+  <meta property="og:description" content="Calculadora exacta en BigInt del copago farmacéutico SNS 2026 (RDL 11/2026 y 12/2026): porcentajes TSI, topes mensuales activos y pensionistas, cícero 4,98 € y ATEP 0% offline.">
+  <title>Copago Farmacéutico SNS 2026 (España)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="ES">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          <strong id="appTitle" data-text="appTitle">Copago Farmacéutico SNS</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">ES · 2026 RDL 11/2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Cambiar idioma" data-aria-label="ariaSwitchLang" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Deshacer" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Rehacer" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Compartir enlace" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Ayuda y ajustes" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Aviso: La ventana normativa 2026 (28/05–31/12/2026) finaliza o ha vencido. Verifica posibles actualizaciones en el BOE.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Los datos guardados eran ilegibles o de otra versión. Se muestran valores por defecto.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Restablecer memoria</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Error inesperado. Restablece los campos o recarga la página.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Restablecer</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Secciones" data-aria-label="ariaSections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultado</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Datos</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Desglose</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Copago mensual neto SNS 2026 (Art. 102)</span>
+          <span id="statusPill" class="status-pill" data-status="info">Bajo tope mensual</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">42,98 €</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">45 % · Art. 102.5.c · Tope 61,75 €/mes</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Copago neto</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-winner"></span></div>
+            <strong id="barNetVal" class="bar-val num accent-text" dir="ltr">42,98 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barUncappedLabel">Sin tope</span>
+            <div class="bar-track"><span id="barUncappedFill" class="bar-fill is-info"></span></div>
+            <strong id="barUncappedVal" class="bar-val num" dir="ltr">42,98 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCapLabel">Tope mensual</span>
+            <div class="bar-track"><span id="barCapFill" class="bar-fill is-warn"></span></div>
+            <strong id="barCapVal" class="bar-val num" dir="ltr">61,75 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barSaveLabel">Ahorro tope</span>
+            <div class="bar-track"><span id="barSaveFill" class="bar-fill is-net"></span></div>
+            <strong id="barSaveVal" class="bar-val num" dir="ltr">0,00 €</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCapLabel">Tope mensual</span>
+            <strong id="capOut" class="num accent-text" dir="ltr">61,75 €</strong>
+            <small id="capSub" class="cell-sub num" dir="ltr">45 % · Art. 102.5.c</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSaveLabel">Ahorro / reintegro</span>
+            <strong id="saveOut" class="num accent-text" dir="ltr">0,00 €</strong>
+            <small id="saveSub" class="cell-sub num" dir="ltr">Art. 102.7 SNS</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRemainLabel">Margen hasta tope</span>
+            <strong id="remainOut" class="num" dir="ltr">18,77 €</strong>
+            <small id="remainSub" class="cell-sub num" dir="ltr">Antes de tope: 42,98 €</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAnnualLabel">Proyección 12× fija</span>
+            <strong id="annualOut" class="num" dir="ltr">515,76 €</strong>
+            <small id="annualSub" class="cell-sub num" dir="ltr">Ahorro 12×: 0,00 €</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Cálculo legal SNS (RDL 11/2026 y 12/2026)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Regla activa</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowStandardLabel">Receta ordinaria (aportación general)</td>
+                <td id="rowStandardOut" class="num" dir="ltr">36,00 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowCiceroCappedLabel">Cícero / ATC con tope (4,98 €/env.)</td>
+                <td id="rowCiceroCappedOut" class="num" dir="ltr">4,98 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowCiceroUncappedLabel">Cícero / ATC sin tope (10 % PVP)</td>
+                <td id="rowCiceroUncappedOut" class="num" dir="ltr">2,00 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowAtepLabel">Recetas ATEP (accidente / enf. prof.)</td>
+                <td id="rowAtepOut" class="num" dir="ltr">0,00 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowUncappedLabel">Subtotal mensual antes de tope</td>
+                <td id="rowUncappedOut" class="num" dir="ltr">42,98 €</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copiar resumen</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Exportar CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Imprimir A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Compartir</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Incluir escenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Situación SNS, Renta IRPF y Recetas Mensuales</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Restablecer</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Escenarios rápidos" data-aria-label="ariaPresets">
+          <button id="presetActiveMidBtn" type="button" class="chip-btn is-active" data-text="presetActiveMid">Activo · 45 %</button>
+          <button id="presetActiveLowBtn" type="button" class="chip-btn" data-text="presetActiveLow">Activo · 8,23 €</button>
+          <button id="presetPensionerBtn" type="button" class="chip-btn" data-text="presetPensioner">Pensionista · 13,37 €</button>
+          <button id="presetMutualistBtn" type="button" class="chip-btn" data-text="presetMutualist">MUFACE + ATEP</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="catLabel">Colectivo SNS / Mutualidad</span>
+            <select id="userCategoryIn">
+              <option value="active" data-text="catActive">Asegurado activo</option>
+              <option value="pensioner" data-text="catPensioner">Pensionista SS</option>
+              <option value="foreign_art3ter" data-text="catForeign">Extranjero Art. 3 ter</option>
+              <option value="mutualist" data-text="catMutualist">MUFACE / ISFAS / MUGEJU</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="irpfLabel">Declaración IRPF</span>
+            <select id="irpfFilingStatusIn">
+              <option value="filed" data-text="irpfFiled">Presenta IRPF (base liquidable)</option>
+              <option value="not_obliged" data-text="irpfNotObliged">No obligado a declarar</option>
+            </select>
+          </label>
+          <label class="field">
+            <span id="incomeLabelText" data-text="incomeLabel">Base liquidable IRPF anual (€)</span>
+            <input id="annualIncomeIn" type="text" inputmode="decimal" autocomplete="off" value="24000.00">
+          </label>
+          <label class="field">
+            <span data-text="exemptionLabel">Exención Art. 102.8 (0 %)</span>
+            <select id="exemptionReasonIn">
+              <option value="none" data-text="exNone">Sin exención</option>
+              <option value="imv" data-text="exImv">Ingreso Mínimo Vital (IMV)</option>
+              <option value="renta_integracion" data-text="exRentaInt">Renta de integración social</option>
+              <option value="pnc" data-text="exPnc">Pensión no contributiva (PNC)</option>
+              <option value="complemento_minimos" data-text="exMinimos">Complemento a mínimos (Art. 59)</option>
+              <option value="parado_sin_subsidio" data-text="exParado">Parado sin subsidio vigente</option>
+              <option value="menor_discapacidad_33" data-text="exMenor33">Menor &lt; 18 discapacidad ≥ 33 %</option>
+              <option value="hijo_a_cargo_acogimiento" data-text="exHijoCargo">Hijo a cargo (acogimiento)</option>
+              <option value="sindrome_toxico_discapacidad" data-text="exToxico">Síndrome tóxico / discapacidad</option>
+            </select>
+          </label>
+          <label id="dtFieldWrap" class="field span-2">
+            <span data-text="dtLabel">Exención transitoria pensionista (DT única)</span>
+            <select id="pensionerDtPreReformIn">
+              <option value="0" data-text="dtNo">No aplica</option>
+              <option value="1" data-text="dtYes">Sí (exento previo al 14/05/2026)</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="sub-section" open>
+          <summary data-text="rxSectionTitle">Recetas mensuales en oficina de farmacia (PVP)</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="stdPvpLabel">Medicamentos ordinarios · PVP total (€)</span>
+              <input id="standardTotalPvpIn" type="text" inputmode="decimal" autocomplete="off" value="80.00">
+            </label>
+            <label class="field">
+              <span data-text="ciceroPacksLabel">Envases cícero con tope (PVP ≥ 49,80 €)</span>
+              <input id="reducedCappedPacksIn" type="text" inputmode="numeric" autocomplete="off" value="1">
+            </label>
+            <label class="field">
+              <span data-text="ciceroLowPvpLabel">Cícero sin tope (PVP &lt; 49,80 €) · PVP (€)</span>
+              <input id="reducedUncappedTotalPvpIn" type="text" inputmode="decimal" autocomplete="off" value="20.00">
+            </label>
+            <label class="field">
+              <span data-text="atepPvpLabel">Recetas ATEP (0 % independiente) · PVP (€)</span>
+              <input id="atepTotalPvpIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Vigencia: desde el 28/05/2026 (RDL 11/2026 y RDL 12/2026 DF1, Art. 102 RDL 1/2015). Excluye periodos anteriores al 28/05/2026, farmacia hospitalaria (0 %), NOFIN, DAST y ayudas autonómicas adicionales. El exceso sobre tope mensual se exime en farmacia o se reintegra al menos semestralmente (Art. 102.7). La proyección 12× es orientativa para cesta fija.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Deshacer</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Ayuda, Fuentes BOE (ES 2026) y Privacidad</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Cerrar" data-aria-label="ariaClose">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Fuentes jurídicas oficiales 2026</h3>
+        <p data-text="sourcesBody">Real Decreto Legislativo 1/2015 Art. 102 (BOE-A-2015-8343), modificado por Real Decreto-ley 11/2026 (BOE-A-2026-10324, convalidado BOE-A-2026-11625) y Real Decreto-ley 12/2026 DF1 (BOE-A-2026-11397, convalidado BOE-A-2026-13461); RD 1718/2010 Art. 5.1 (códigos TSI 001–006 y ATEP); RD 1348/2003 (BOE-A-2003-20257) y RD 1030/2006 Anexo V §3.2 (cícero 4,98 €/envase); RDL 8/2015 Art. 59; Ley 16/2003 Art. 3 ter y RD 180/2026; Ley 35/2006 Art. 50.3.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Criterios de cálculo y límites</h3>
+        <p data-text="assumptionsBody">Aritmética exacta BigInt en céntimos de euro con redondeo comercial (half-up) sobre subtotales lineales (el redondeo envase a envase en farmacia puede variar ±0,01 €/envase). Los fármacos cícero se separan en envases con tope de 4,98 € y PVP inferior al tope para evitar sesgos. Las recetas ATEP (0 %) se calculan aparte sin anular recetas ordinarias del mismo mes.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Guardar datos en este dispositivo (desactivado por defecto)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Guardar localmente</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Borrar datos guardados</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Actualizaciones y modo sin conexión</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Actualizar app</button>
+        <p data-text="browserUpdates">La app busca actualizaciones cuando hay conexión.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="es-copago-farmacia-offline.html" data-text="downloadOffline">Descargar HTML sin conexión</a>
+        <p data-text="downloadHelp">Guarda un archivo HTML único 100 % operativo sin internet.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=es-copago-farmacia" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "ES-SNS-AMOUNT: Strict EUR cents parser for drug PVP (2 decimals, ungrouped, unsigned, 0..50,000.00)",
+      "regional": true
+    },
+    "annualIncomeField": {
+      "kind": "field",
+      "basis": "Art. 102.5 & Ley 35/2006 Art. 50.3: Annual IRPF taxable base (-1,000,000.00..50,000,000.00 EUR)",
+      "regional": true
+    },
+    "standardTotalPvpField": {
+      "kind": "field",
+      "basis": "Art. 102.5: Monthly standard SNS prescription PVP (0.00..50,000.00 EUR)",
+      "regional": true
+    },
+    "reducedCappedPacksField": {
+      "kind": "field",
+      "basis": "Art. 102.6.a (RDL 12/2026 DF1): Capped cícero packs integer 0..200 (€4.98/pack)",
+      "regional": true
+    },
+    "reducedUncappedTotalPvpField": {
+      "kind": "field",
+      "basis": "Art. 102.6.a: Lower-priced cícero total PVP (10% half-up)",
+      "regional": true
+    },
+    "atepTotalPvpField": {
+      "kind": "field",
+      "basis": "Art. 102.8.e & 102.9: Separate ATEP prescription PVP (always 0% co-payment)",
+      "regional": true
+    },
+    "activeCannotSelectMinimosField": {
+      "kind": "field",
+      "basis": "Art. 102.8 & 102.9: Strict compatibility between userCategory and statutory exemptionReason",
+      "regional": true
+    },
+    "pensionerCannotSelectParadoField": {
+      "kind": "field",
+      "basis": "Art. 102.8.d: Exhausted-subsidy unemployment exemption applies only to active insured workers",
+      "regional": true
+    },
+    "dtGrandfatheringPensionerOnlyField": {
+      "kind": "field",
+      "basis": "RDL 11/2026 DT única: Transitional grandfathering applies only to pensioners without another direct exemption",
+      "regional": true
+    },
+    "active9kCapBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.6.b vs 102.6.c (B01): Active €9,000.00 monthly cap cliff (€8.23 -> €18.52)",
+      "regional": true
+    },
+    "active18kRateCapBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.6.c vs 102.6.d (B02): Active €18,000.00 rate & cap cliff (40%/€18.52 -> 45%/€61.75)",
+      "regional": true
+    },
+    "active35kUncappedBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.6.d (B03): Active €35,000.00 removes monthly cap (€61.75 -> uncapped)",
+      "regional": true
+    },
+    "active60kRateBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.5.c vs 102.5.b: Active €60,000.00 rate cliff (45% -> 50%)",
+      "regional": true
+    },
+    "active100kRateBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.5.b vs 102.5.a: Active €100,000.00 rate cliff (50% -> 60%)",
+      "regional": true
+    },
+    "pensioner18kCapBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.6.e vs 102.6.f (B05): Pensioner €18,000.00 cap cliff (€8.23 -> €13.37)",
+      "regional": true
+    },
+    "pensioner60kCapBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.6.f vs 102.6.g (B06): Pensioner €60,000.00 cap cliff (€13.37 -> €18.52)",
+      "regional": true
+    },
+    "pensioner100kRateCapBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 102.6.g vs 102.6.h (B07): Pensioner €100,000.00 cliff (10%/€18.52 -> 60%/€61.75)",
+      "regional": true
+    }
+  }
+}

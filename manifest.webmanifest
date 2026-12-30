@@ -1,0 +1,14 @@
+{
+  "name": "Copago Farmacéutico SNS 2026 (España)",
+  "short_name": "Copago SNS",
+  "description": "Calculadora de copago farmacéutico SNS 2026 en España (RDL 11/2026 y RDL 12/2026, Art. 102 RDL 1/2015): 6 tramos activos (40%–60% con topes 8,23 €/18,52 €/61,75 €), pensionistas (10%/60% con topes 8,23 €/13,37 €/18,52 €/61,75 €), cícero 4,98 €/envase, MUFACE/ISFAS/MUGEJU 30% y ATEP 0% — 100 % offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

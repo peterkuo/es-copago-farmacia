@@ -1,0 +1,198 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": ["24,000.00", null],
+    "min": "0",
+    "max": "5000000",
+    "extra": [
+      ["80.00", 8000],
+      ["49.80", 4980],
+      ["12.55", 1255],
+      ["-1.00", null],
+      ["12.345", null]
+    ],
+    "basis": "ES-SNS-AMOUNT: Strict EUR cents parser for drug PVP (2 decimals, ungrouped, unsigned, 0..50,000.00)"
+  },
+  "fields": {
+    "annualIncomeField": {
+      "field": "annualIncomeEur",
+      "outputId": "ratePct",
+      "evaluationDate": "2026-06-15",
+      "valid": ["24000.00", 45],
+      "cases": [
+        ["", null],
+        ["-1000000.01", null],
+        ["50000000.01", null],
+        ["24,000.00", null]
+      ],
+      "basis": "Art. 102.5 & Ley 35/2006 Art. 50.3: Annual IRPF taxable base (-1,000,000.00..50,000,000.00 EUR)"
+    },
+    "standardTotalPvpField": {
+      "field": "standardTotalPvpEur",
+      "outputId": "standardCopayCents",
+      "evaluationDate": "2026-06-15",
+      "valid": ["80.00", 3600],
+      "cases": [
+        ["", null],
+        ["-0.01", null],
+        ["50000.01", null],
+        ["80.005", null]
+      ],
+      "basis": "Art. 102.5: Monthly standard SNS prescription PVP (0.00..50,000.00 EUR)"
+    },
+    "reducedCappedPacksField": {
+      "field": "reducedCappedPacks",
+      "outputId": "reducedCappedCopayCents",
+      "evaluationDate": "2026-06-15",
+      "valid": ["2", 996],
+      "cases": [
+        ["", null],
+        ["-1", null],
+        ["201", null],
+        ["1.5", null]
+      ],
+      "basis": "Art. 102.6.a (RDL 12/2026 DF1): Capped cícero packs integer 0..200 (€4.98/pack)"
+    },
+    "reducedUncappedTotalPvpField": {
+      "field": "reducedUncappedTotalPvpEur",
+      "outputId": "reducedUncappedCopayCents",
+      "evaluationDate": "2026-06-15",
+      "valid": ["25.10", 251],
+      "cases": [
+        ["", null],
+        ["-1.00", null],
+        ["50000.01", null]
+      ],
+      "basis": "Art. 102.6.a: Lower-priced cícero total PVP (10% half-up)"
+    },
+    "atepTotalPvpField": {
+      "field": "atepTotalPvpEur",
+      "outputId": "atepCopayCents",
+      "evaluationDate": "2026-06-15",
+      "valid": ["40.00", 0],
+      "cases": [
+        ["", null],
+        ["-5.00", null],
+        ["50000.01", null]
+      ],
+      "basis": "Art. 102.8.e & 102.9: Separate ATEP prescription PVP (always 0% co-payment)"
+    },
+    "activeCannotSelectMinimosField": {
+      "field": "exemptionReason",
+      "outputId": "netMonthlyCopayCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [{ "userCategory": "pensioner", "exemptionReason": "complemento_minimos" }, 0],
+      "cases": [
+        [{ "userCategory": "active", "exemptionReason": "complemento_minimos" }, null],
+        [{ "userCategory": "active", "exemptionReason": "pnc" }, null],
+        [{ "userCategory": "mutualist", "exemptionReason": "imv" }, null],
+        [{ "userCategory": "foreign_art3ter", "exemptionReason": "imv" }, null]
+      ],
+      "basis": "Art. 102.8 & 102.9: Strict compatibility between userCategory and statutory exemptionReason"
+    },
+    "pensionerCannotSelectParadoField": {
+      "field": "exemptionReason",
+      "outputId": "netMonthlyCopayCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [{ "userCategory": "active", "exemptionReason": "parado_sin_subsidio" }, 0],
+      "cases": [
+        [{ "userCategory": "pensioner", "exemptionReason": "parado_sin_subsidio" }, null],
+        [{ "userCategory": "mutualist", "exemptionReason": "parado_sin_subsidio" }, null]
+      ],
+      "basis": "Art. 102.8.d: Exhausted-subsidy unemployment exemption applies only to active insured workers"
+    },
+    "dtGrandfatheringPensionerOnlyField": {
+      "field": "pensionerDtPreReform",
+      "outputId": "netMonthlyCopayCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [{ "userCategory": "pensioner", "pensionerDtPreReform": "1", "annualIncomeEur": "5000.00" }, 0],
+      "cases": [
+        [{ "userCategory": "active", "pensionerDtPreReform": "1" }, null],
+        [{ "userCategory": "mutualist", "pensionerDtPreReform": "1" }, null],
+        [{ "userCategory": "pensioner", "pensionerDtPreReform": "1", "exemptionReason": "imv" }, null]
+      ],
+      "basis": "RDL 11/2026 DT única: Transitional grandfathering applies only to pensioners without another direct exemption"
+    }
+  },
+  "boundaries": {
+    "active9kCapBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "monthlyCapCents",
+      "evaluationDate": "2026-06-15",
+      "before": ["8999.99", 823],
+      "at": ["9000.00", 1852],
+      "after": ["9000.01", 1852],
+      "basis": "Art. 102.6.b vs 102.6.c (B01): Active €9,000.00 monthly cap cliff (€8.23 -> €18.52)"
+    },
+    "active18kRateCapBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "monthlyCapCents",
+      "evaluationDate": "2026-06-15",
+      "before": ["17999.99", 1852],
+      "at": ["18000.00", 6175],
+      "after": ["18000.01", 6175],
+      "basis": "Art. 102.6.c vs 102.6.d (B02): Active €18,000.00 rate & cap cliff (40%/€18.52 -> 45%/€61.75)"
+    },
+    "active35kUncappedBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "monthlyCapCents",
+      "evaluationDate": "2026-06-15",
+      "before": ["34999.99", 6175],
+      "at": ["35000.00", 0],
+      "after": ["35000.01", 0],
+      "basis": "Art. 102.6.d (B03): Active €35,000.00 removes monthly cap (€61.75 -> uncapped)"
+    },
+    "active60kRateBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "ratePct",
+      "evaluationDate": "2026-06-15",
+      "before": ["59999.99", 45],
+      "at": ["60000.00", 50],
+      "after": ["60000.01", 50],
+      "basis": "Art. 102.5.c vs 102.5.b: Active €60,000.00 rate cliff (45% -> 50%)"
+    },
+    "active100kRateBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "ratePct",
+      "evaluationDate": "2026-06-15",
+      "before": ["99999.99", 50],
+      "at": ["100000.00", 60],
+      "after": ["100000.01", 60],
+      "basis": "Art. 102.5.b vs 102.5.a: Active €100,000.00 rate cliff (50% -> 60%)"
+    },
+    "pensioner18kCapBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "monthlyCapCents",
+      "evaluationDate": "2026-06-15",
+      "before": [{ "userCategory": "pensioner", "annualIncomeEur": "17999.99" }, 823],
+      "at": [{ "userCategory": "pensioner", "annualIncomeEur": "18000.00" }, 1337],
+      "after": [{ "userCategory": "pensioner", "annualIncomeEur": "18000.01" }, 1337],
+      "basis": "Art. 102.6.e vs 102.6.f (B05): Pensioner €18,000.00 cap cliff (€8.23 -> €13.37)"
+    },
+    "pensioner60kCapBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "monthlyCapCents",
+      "evaluationDate": "2026-06-15",
+      "before": [{ "userCategory": "pensioner", "annualIncomeEur": "59999.99" }, 1337],
+      "at": [{ "userCategory": "pensioner", "annualIncomeEur": "60000.00" }, 1852],
+      "after": [{ "userCategory": "pensioner", "annualIncomeEur": "60000.01" }, 1852],
+      "basis": "Art. 102.6.f vs 102.6.g (B06): Pensioner €60,000.00 cap cliff (€13.37 -> €18.52)"
+    },
+    "pensioner100kRateCapBoundary": {
+      "field": "annualIncomeEur",
+      "outputId": "monthlyCapCents",
+      "evaluationDate": "2026-06-15",
+      "before": [{ "userCategory": "pensioner", "annualIncomeEur": "99999.99" }, 1852],
+      "at": [{ "userCategory": "pensioner", "annualIncomeEur": "100000.00" }, 6175],
+      "after": [{ "userCategory": "pensioner", "annualIncomeEur": "100000.01" }, 6175],
+      "basis": "Art. 102.6.g vs 102.6.h (B07): Pensioner €100,000.00 cliff (10%/€18.52 -> 60%/€61.75)"
+    }
+  }
+}

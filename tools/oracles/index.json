@@ -1,0 +1,1665 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "es-copago-farmacia",
+  "cases": [
+    {
+      "id": "es-01-active-lt9k-cap-exceeded",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "RDL 1/2015 Art. 102.5.d + 102.6.b (RDL 11/2026): Active < €9,000 -> 40%, cap €8.23. €40 × 40% = €16.00 -> net €8.23, savings €7.77."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "7500.00",
+        "standardTotalPvpEur": "40.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "40",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "823",
+        "uncappedMonthlyCopayCents": "1600",
+        "netMonthlyCopayCents": "823",
+        "monthlyCapSavingsOrRefundCents": "777",
+        "remainingToMonthlyCapCents": "0",
+        "capReached": true
+      }
+    },
+    {
+      "id": "es-02-b01-active-exact-9k-cap-1852",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B01: Active exact €9,000.00 -> 40%, cap €18.52 (Art. 102.6.c). €100 × 40% = €40.00 -> net €18.52, savings €21.48."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "9000.00",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "40",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "1852",
+        "uncappedMonthlyCopayCents": "4000",
+        "netMonthlyCopayCents": "1852",
+        "monthlyCapSavingsOrRefundCents": "2148",
+        "capReached": true
+      }
+    },
+    {
+      "id": "es-03-active-15k-below-cap-mixed-cicero",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Active €15,000 (40%, cap €18.52): std €30 (€12) + 1 capped cícero (€4.98) + €12.50 uncapped cícero (€1.25) = €18.23 -> remain €0.29."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "15000.00",
+        "standardTotalPvpEur": "30.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "12.50",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "standardCopayCents": "1200",
+        "reducedCappedCopayCents": "498",
+        "reducedUncappedCopayCents": "125",
+        "uncappedMonthlyCopayCents": "1823",
+        "netMonthlyCopayCents": "1823",
+        "monthlyCapSavingsOrRefundCents": "0",
+        "remainingToMonthlyCapCents": "29",
+        "capReached": false
+      }
+    },
+    {
+      "id": "es-04-b02-active-exact-18k-45pct-cap-6175",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B02: Active exact €18,000.00 -> 45% (Art. 102.5.c), cap €61.75 (Art. 102.6.d). €200 × 45% = €90.00 -> net €61.75, savings €28.25."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "18000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "45",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "6175",
+        "uncappedMonthlyCopayCents": "9000",
+        "netMonthlyCopayCents": "6175",
+        "monthlyCapSavingsOrRefundCents": "2825",
+        "capReached": true
+      }
+    },
+    {
+      "id": "es-05-active-28k-45pct-mixed-cap-exceeded",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Active €28,000 (45%, cap €61.75): std €150 (€67.50) + 2 capped cícero (€9.96) = €77.46 -> net €61.75, savings €15.71."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "28000.00",
+        "standardTotalPvpEur": "150.00",
+        "reducedCappedPacks": "2",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "standardCopayCents": "6750",
+        "reducedTotalCopayCents": "996",
+        "uncappedMonthlyCopayCents": "7746",
+        "netMonthlyCopayCents": "6175",
+        "monthlyCapSavingsOrRefundCents": "1571",
+        "capReached": true
+      }
+    },
+    {
+      "id": "es-06-b03-active-exact-35k-45pct-uncapped",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B03: Active exact €35,000.00 -> 45%, NO monthly cap. €200 × 45% = €90.00."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "35000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "45",
+        "hasMonthlyCap": false,
+        "monthlyCapCents": "0",
+        "netMonthlyCopayCents": "9000",
+        "monthlyCapSavingsOrRefundCents": "0",
+        "capReached": false
+      }
+    },
+    {
+      "id": "es-07-active-45k-half-up-cent-rounding",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Active €45,000 (45%, uncapped): std €33.35 × 45% = €15.0075 -> €15.01; cícero 1 capped (€4.98) + €12.55 × 10% = €1.255 -> €1.26 (exact half-up) -> total €21.25."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "45000.00",
+        "standardTotalPvpEur": "33.35",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "12.55",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "standardCopayCents": "1501",
+        "reducedCappedCopayCents": "498",
+        "reducedUncappedCopayCents": "126",
+        "netMonthlyCopayCents": "2125"
+      }
+    },
+    {
+      "id": "es-08-active-exact-60k-50pct-uncapped",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Active exact €60,000.00 -> 50% (Art. 102.5.b), uncapped. €100 × 50% = €50.00."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "60000.00",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "50",
+        "hasMonthlyCap": false,
+        "netMonthlyCopayCents": "5000"
+      }
+    },
+    {
+      "id": "es-09-active-exact-100k-60pct-uncapped",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Active exact €100,000.00 -> 60% (Art. 102.5.a, inclusive >=), uncapped. €100 × 60% + 1 cícero (€4.98) = €64.98."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "100000.00",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "60",
+        "hasMonthlyCap": false,
+        "netMonthlyCopayCents": "6498"
+      }
+    },
+    {
+      "id": "es-10-b04-pensioner-15k-10pct-cap-823",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B04: Non-exempt pensioner €15,000 -> 10% (Art. 102.5.e), cap €8.23 (Art. 102.6.e). €100 × 10% = €10.00 -> net €8.23, savings €1.77."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "15000.00",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "10",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "823",
+        "uncappedMonthlyCopayCents": "1000",
+        "netMonthlyCopayCents": "823",
+        "monthlyCapSavingsOrRefundCents": "177",
+        "capReached": true
+      }
+    },
+    {
+      "id": "es-11-b05-pensioner-exact-18k-cap-1337",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B05: Pensioner exact €18,000.00 -> 10%, NEW RDL 11/2026 cap €13.37 (Art. 102.6.f). €200 × 10% = €20.00 -> net €13.37, savings €6.63."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "18000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "10",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "1337",
+        "netMonthlyCopayCents": "1337",
+        "monthlyCapSavingsOrRefundCents": "663",
+        "capReached": true
+      }
+    },
+    {
+      "id": "es-12-pensioner-24k-mixed-cicero-cap-1337",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Pensioner €24,000 (10%, cap €13.37): std €120 (€12.00) + 1 capped cícero (€4.98) + €20 uncapped (€2.00) = €18.98 -> net €13.37, savings €5.61."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "24000.00",
+        "standardTotalPvpEur": "120.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "20.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "uncappedMonthlyCopayCents": "1898",
+        "netMonthlyCopayCents": "1337",
+        "monthlyCapSavingsOrRefundCents": "561",
+        "fixedScenarioAnnualizedNetCents": "16044"
+      }
+    },
+    {
+      "id": "es-13-b06-pensioner-exact-60k-cap-1852",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B06: Pensioner exact €60,000.00 -> 10%, cap €18.52 (Art. 102.6.g). €200 × 10% = €20.00 -> net €18.52, savings €1.48."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "60000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "10",
+        "monthlyCapCents": "1852",
+        "netMonthlyCopayCents": "1852",
+        "monthlyCapSavingsOrRefundCents": "148"
+      }
+    },
+    {
+      "id": "es-14-b07-pensioner-exact-100k-60pct-cap-6175",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B07: Pensioner exact €100,000.00 -> 60% (Art. 102.5.a), cap €61.75 (Art. 102.6.h). €200 × 60% = €120.00 -> net €61.75, savings €58.25."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "100000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "60",
+        "monthlyCapCents": "6175",
+        "uncappedMonthlyCopayCents": "12000",
+        "netMonthlyCopayCents": "6175",
+        "monthlyCapSavingsOrRefundCents": "5825"
+      }
+    },
+    {
+      "id": "es-15-b08-pensioner-dt-filed-5635-fails",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B08: RDL 11/2026 DT única grandfathered pensioner, IRPF filed, exact €5,635.00 FAILS strict < €5,635 test -> non-exempt Tier P1 (10%, cap €8.23)."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "1",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "5635.00",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "dtExemptionQualified": false,
+        "isExempt": false,
+        "ratePct": "10",
+        "monthlyCapCents": "823",
+        "netMonthlyCopayCents": "823"
+      }
+    },
+    {
+      "id": "es-16-pensioner-dt-filed-5634-99-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "RDL 11/2026 DT única grandfathered pensioner, IRPF filed, €5,634.99 PASSES < €5,635 -> exempt 0%."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "1",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "5634.99",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "2",
+        "reducedUncappedTotalPvpEur": "20.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "dtExemptionQualified": true,
+        "isExempt": true,
+        "ratePct": "0",
+        "netMonthlyCopayCents": "0"
+      }
+    },
+    {
+      "id": "es-17-b09-pensioner-dt-noirpf-11200-fails",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B09: RDL 11/2026 DT única grandfathered pensioner, not obliged to file IRPF, exact €11,200.00 FAILS strict < €11,200 test -> non-exempt Tier P1 (10%, cap €8.23)."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "1",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "11200.00",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "dtExemptionQualified": false,
+        "isExempt": false,
+        "ratePct": "10",
+        "monthlyCapCents": "823",
+        "netMonthlyCopayCents": "823"
+      }
+    },
+    {
+      "id": "es-18-pensioner-dt-noirpf-11199-99-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "RDL 11/2026 DT única grandfathered pensioner, not obliged to file IRPF, €11,199.99 PASSES < €11,200 -> exempt 0%."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "1",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "11199.99",
+        "standardTotalPvpEur": "100.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "dtExemptionQualified": true,
+        "isExempt": true,
+        "ratePct": "0",
+        "netMonthlyCopayCents": "0"
+      }
+    },
+    {
+      "id": "es-19-exempt-active-imv",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.8.f: Active beneficiary of Ingreso Mínimo Vital (IMV) -> 0% exempt."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "imv",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "6000.00",
+        "standardTotalPvpEur": "150.00",
+        "reducedCappedPacks": "2",
+        "reducedUncappedTotalPvpEur": "30.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "isExempt": true,
+        "ratePct": "0",
+        "netMonthlyCopayCents": "0"
+      }
+    },
+    {
+      "id": "es-20-exempt-pensioner-complemento-minimos",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.8.i (RDL 11/2026): Pensioner receiving RDL 8/2015 Art. 59 minimum-pension supplement -> 0% exempt."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "complemento_minimos",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "9500.00",
+        "standardTotalPvpEur": "180.00",
+        "reducedCappedPacks": "3",
+        "reducedUncappedTotalPvpEur": "45.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "isExempt": true,
+        "ratePct": "0",
+        "netMonthlyCopayCents": "0"
+      }
+    },
+    {
+      "id": "es-21-exempt-pensioner-pnc",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.8.c: Non-contributory pension (PNC) -> 0% exempt."
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "pnc",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "7500.00",
+        "standardTotalPvpEur": "90.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "isExempt": true,
+        "ratePct": "0",
+        "netMonthlyCopayCents": "0"
+      }
+    },
+    {
+      "id": "es-22-exempt-active-parado-sin-subsidio",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.8.d: Active unemployed who exhausted unemployment subsidy (status persisting) -> 0% exempt."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "parado_sin_subsidio",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "2000.00",
+        "standardTotalPvpEur": "70.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "isExempt": true,
+        "ratePct": "0",
+        "netMonthlyCopayCents": "0"
+      }
+    },
+    {
+      "id": "es-23-exempt-menor-discapacidad-33",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.8.g: Minor < 18 with >= 33% recognized disability -> 0% exempt."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "menor_discapacidad_33",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "40000.00",
+        "standardTotalPvpEur": "120.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "isExempt": true,
+        "ratePct": "0",
+        "netMonthlyCopayCents": "0"
+      }
+    },
+    {
+      "id": "es-24-b10-mutualist-standard-plus-atep",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B10: MUFACE/ISFAS/MUGEJU mutualist with €80 standard (30% = €24.00) + €40 separate ATEP (0% = €0.00) -> net €24.00 (ATEP does NOT zero regular Rx!)."
+      ],
+      "input": {
+        "userCategory": "mutualist",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "40000.00",
+        "standardTotalPvpEur": "80.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "40.00"
+      },
+      "expected": {
+        "ratePct": "30",
+        "hasMonthlyCap": false,
+        "standardCopayCents": "2400",
+        "atepCopayCents": "0",
+        "netMonthlyCopayCents": "2400"
+      }
+    },
+    {
+      "id": "es-25-mutualist-mixed-cicero-uncapped",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.9: Mutualist 30% + Art. 102.6.a cícero (€4.98/pack), no general monthly cap. €80 × 30% (€24) + 2 capped (€9.96) + €30 uncapped (€3) = €36.96."
+      ],
+      "input": {
+        "userCategory": "mutualist",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "45000.00",
+        "standardTotalPvpEur": "80.00",
+        "reducedCappedPacks": "2",
+        "reducedUncappedTotalPvpEur": "30.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "standardCopayCents": "2400",
+        "reducedCappedCopayCents": "996",
+        "reducedUncappedCopayCents": "300",
+        "netMonthlyCopayCents": "3696"
+      }
+    },
+    {
+      "id": "es-26-foreign-art3ter-40pct-cap-823",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.5.f + 102.6.b + Ley 16/2003 Art. 3 ter / RD 180/2026: 40%, cap €8.23. €50 × 40% = €20.00 -> net €8.23, savings €11.77."
+      ],
+      "input": {
+        "userCategory": "foreign_art3ter",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "0.00",
+        "standardTotalPvpEur": "50.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "40",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "823",
+        "uncappedMonthlyCopayCents": "2000",
+        "netMonthlyCopayCents": "823",
+        "monthlyCapSavingsOrRefundCents": "1177"
+      }
+    },
+    {
+      "id": "es-27-b11-uncapped-two-cicero-capped-packs",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B11: Uncapped user (Active €40,000) with 2 cícero packs @ €100 each -> 2 × €4.98 = €9.96 (confirms RDL 12/2026 per-pack cap, not monthly!)."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "40000.00",
+        "standardTotalPvpEur": "0.00",
+        "reducedCappedPacks": "2",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "reducedCappedCopayCents": "996",
+        "netMonthlyCopayCents": "996"
+      }
+    },
+    {
+      "id": "es-28-b12-uncapped-two-cicero-1255-aggregate",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Codex B12: Uncapped user with two €12.55 cícero packs (€25.10 total) -> aggregate half-up 10% = €2.51 (documented vs €2.52 per-pack)."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "40000.00",
+        "standardTotalPvpEur": "0.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "25.10",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "reducedUncappedCopayCents": "251",
+        "netMonthlyCopayCents": "251"
+      }
+    },
+    {
+      "id": "es-29-active-negative-irpf-base-art50",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Ley 35/2006 Art. 50.3: Negative IRPF taxable base (-€2,500.00) is legally valid -> maps to Active < €9,000 (40%, cap €8.23)."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "-2500.00",
+        "standardTotalPvpEur": "30.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "40",
+        "monthlyCapCents": "823",
+        "netMonthlyCopayCents": "823",
+        "monthlyCapSavingsOrRefundCents": "377"
+      }
+    },
+    {
+      "id": "es-30-active-not-obliged-irpf-residual",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Art. 102.5.d residual for non-filer active worker (€12,000, not_obliged) -> 40%, cap €18.52."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "12000.00",
+        "standardTotalPvpEur": "60.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "40",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "1852",
+        "netMonthlyCopayCents": "1852",
+        "monthlyCapSavingsOrRefundCents": "548"
+      }
+    },
+    {
+      "id": "es-31-window-start-2026-05-28",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-05-28",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "First in-force day of RDL 12/2026 DF1 consolidated regime (2026-05-28): default scenario €80 × 45% (€36) + €4.98 + €2.00 = €42.98."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "24000.00",
+        "standardTotalPvpEur": "80.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "20.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "standardCopayCents": "3600",
+        "reducedTotalCopayCents": "698",
+        "netMonthlyCopayCents": "4298",
+        "remainingToMonthlyCapCents": "1877"
+      }
+    },
+    {
+      "id": "es-32-window-end-2026-12-31",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026",
+        "RDL-12-2026-DF1",
+        "RD-1348-2003",
+        "RD-1718-2010-5"
+      ],
+      "derivation": [
+        "Last day of 2026 active statutory window (2026-12-31): default scenario €42.98."
+      ],
+      "input": {
+        "userCategory": "active",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "filed",
+        "annualIncomeEur": "24000.00",
+        "standardTotalPvpEur": "80.00",
+        "reducedCappedPacks": "1",
+        "reducedUncappedTotalPvpEur": "20.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "netMonthlyCopayCents": "4298",
+        "fixedScenarioAnnualizedNetCents": "51576"
+      }
+    },
+    {
+      "id": "es-33-r1a-pensioner-not-obliged-24k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026"
+      ],
+      "derivation": [
+        "Codex R1-A: Non-filer (not_obliged) pensioner €24,000 -> no IRPF base liquidable box -> Art. 102.5.e (10%) + Art. 102.6.e residual cap €8.23"
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "24000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "10",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "823",
+        "netMonthlyCopayCents": "823",
+        "monthlyCapSavingsOrRefundCents": "1177"
+      }
+    },
+    {
+      "id": "es-34-r1a-pensioner-not-obliged-60k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026"
+      ],
+      "derivation": [
+        "Codex R1-A: Non-filer (not_obliged) pensioner €60,000 -> Art. 102.5.e (10%) + Art. 102.6.e residual cap €8.23"
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "60000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "10",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "823",
+        "netMonthlyCopayCents": "823",
+        "monthlyCapSavingsOrRefundCents": "1177"
+      }
+    },
+    {
+      "id": "es-35-r1a-pensioner-not-obliged-100k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary-case",
+      "ruleVersion": "es-sns-copago-farmacia-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RDL-1-2015-102",
+        "RDL-11-2026"
+      ],
+      "derivation": [
+        "Codex R1-A: Non-filer (not_obliged) pensioner €100,000 -> Art. 102.5.e (10%) + Art. 102.6.e residual cap €8.23"
+      ],
+      "input": {
+        "userCategory": "pensioner",
+        "exemptionReason": "none",
+        "pensionerDtPreReform": "0",
+        "irpfFilingStatus": "not_obliged",
+        "annualIncomeEur": "100000.00",
+        "standardTotalPvpEur": "200.00",
+        "reducedCappedPacks": "0",
+        "reducedUncappedTotalPvpEur": "0.00",
+        "atepTotalPvpEur": "0.00"
+      },
+      "expected": {
+        "ratePct": "10",
+        "hasMonthlyCap": true,
+        "monthlyCapCents": "823",
+        "netMonthlyCopayCents": "823",
+        "monthlyCapSavingsOrRefundCents": "1177"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "24,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "5000000",
+      "extra": [
+        [
+          "80.00",
+          8000
+        ],
+        [
+          "49.80",
+          4980
+        ],
+        [
+          "12.55",
+          1255
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "ES-SNS-AMOUNT: Strict EUR cents parser for drug PVP (2 decimals, ungrouped, unsigned, 0..50,000.00)"
+    },
+    "fields": {
+      "annualIncomeField": {
+        "field": "annualIncomeEur",
+        "outputId": "ratePct",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "24000.00",
+          45
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1000000.01",
+            null
+          ],
+          [
+            "50000000.01",
+            null
+          ],
+          [
+            "24,000.00",
+            null
+          ]
+        ],
+        "basis": "Art. 102.5 & Ley 35/2006 Art. 50.3: Annual IRPF taxable base (-1,000,000.00..50,000,000.00 EUR)"
+      },
+      "standardTotalPvpField": {
+        "field": "standardTotalPvpEur",
+        "outputId": "standardCopayCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "80.00",
+          3600
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.01",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ],
+          [
+            "80.005",
+            null
+          ]
+        ],
+        "basis": "Art. 102.5: Monthly standard SNS prescription PVP (0.00..50,000.00 EUR)"
+      },
+      "reducedCappedPacksField": {
+        "field": "reducedCappedPacks",
+        "outputId": "reducedCappedCopayCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2",
+          996
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "201",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ]
+        ],
+        "basis": "Art. 102.6.a (RDL 12/2026 DF1): Capped cícero packs integer 0..200 (€4.98/pack)"
+      },
+      "reducedUncappedTotalPvpField": {
+        "field": "reducedUncappedTotalPvpEur",
+        "outputId": "reducedUncappedCopayCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "25.10",
+          251
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ]
+        ],
+        "basis": "Art. 102.6.a: Lower-priced cícero total PVP (10% half-up)"
+      },
+      "atepTotalPvpField": {
+        "field": "atepTotalPvpEur",
+        "outputId": "atepCopayCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "40.00",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ]
+        ],
+        "basis": "Art. 102.8.e & 102.9: Separate ATEP prescription PVP (always 0% co-payment)"
+      },
+      "activeCannotSelectMinimosField": {
+        "field": "exemptionReason",
+        "outputId": "netMonthlyCopayCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "userCategory": "pensioner",
+            "exemptionReason": "complemento_minimos"
+          },
+          0
+        ],
+        "cases": [
+          [
+            {
+              "userCategory": "active",
+              "exemptionReason": "complemento_minimos"
+            },
+            null
+          ],
+          [
+            {
+              "userCategory": "active",
+              "exemptionReason": "pnc"
+            },
+            null
+          ],
+          [
+            {
+              "userCategory": "mutualist",
+              "exemptionReason": "imv"
+            },
+            null
+          ],
+          [
+            {
+              "userCategory": "foreign_art3ter",
+              "exemptionReason": "imv"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 102.8 & 102.9: Strict compatibility between userCategory and statutory exemptionReason"
+      },
+      "pensionerCannotSelectParadoField": {
+        "field": "exemptionReason",
+        "outputId": "netMonthlyCopayCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "userCategory": "active",
+            "exemptionReason": "parado_sin_subsidio"
+          },
+          0
+        ],
+        "cases": [
+          [
+            {
+              "userCategory": "pensioner",
+              "exemptionReason": "parado_sin_subsidio"
+            },
+            null
+          ],
+          [
+            {
+              "userCategory": "mutualist",
+              "exemptionReason": "parado_sin_subsidio"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 102.8.d: Exhausted-subsidy unemployment exemption applies only to active insured workers"
+      },
+      "dtGrandfatheringPensionerOnlyField": {
+        "field": "pensionerDtPreReform",
+        "outputId": "netMonthlyCopayCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "userCategory": "pensioner",
+            "pensionerDtPreReform": "1",
+            "annualIncomeEur": "5000.00"
+          },
+          0
+        ],
+        "cases": [
+          [
+            {
+              "userCategory": "active",
+              "pensionerDtPreReform": "1"
+            },
+            null
+          ],
+          [
+            {
+              "userCategory": "mutualist",
+              "pensionerDtPreReform": "1"
+            },
+            null
+          ],
+          [
+            {
+              "userCategory": "pensioner",
+              "pensionerDtPreReform": "1",
+              "exemptionReason": "imv"
+            },
+            null
+          ]
+        ],
+        "basis": "RDL 11/2026 DT única: Transitional grandfathering applies only to pensioners without another direct exemption"
+      }
+    },
+    "boundaries": {
+      "active9kCapBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "monthlyCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "8999.99",
+          823
+        ],
+        "at": [
+          "9000.00",
+          1852
+        ],
+        "after": [
+          "9000.01",
+          1852
+        ],
+        "basis": "Art. 102.6.b vs 102.6.c (B01): Active €9,000.00 monthly cap cliff (€8.23 -> €18.52)"
+      },
+      "active18kRateCapBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "monthlyCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "17999.99",
+          1852
+        ],
+        "at": [
+          "18000.00",
+          6175
+        ],
+        "after": [
+          "18000.01",
+          6175
+        ],
+        "basis": "Art. 102.6.c vs 102.6.d (B02): Active €18,000.00 rate & cap cliff (40%/€18.52 -> 45%/€61.75)"
+      },
+      "active35kUncappedBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "monthlyCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "34999.99",
+          6175
+        ],
+        "at": [
+          "35000.00",
+          0
+        ],
+        "after": [
+          "35000.01",
+          0
+        ],
+        "basis": "Art. 102.6.d (B03): Active €35,000.00 removes monthly cap (€61.75 -> uncapped)"
+      },
+      "active60kRateBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "ratePct",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "59999.99",
+          45
+        ],
+        "at": [
+          "60000.00",
+          50
+        ],
+        "after": [
+          "60000.01",
+          50
+        ],
+        "basis": "Art. 102.5.c vs 102.5.b: Active €60,000.00 rate cliff (45% -> 50%)"
+      },
+      "active100kRateBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "ratePct",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "99999.99",
+          50
+        ],
+        "at": [
+          "100000.00",
+          60
+        ],
+        "after": [
+          "100000.01",
+          60
+        ],
+        "basis": "Art. 102.5.b vs 102.5.a: Active €100,000.00 rate cliff (50% -> 60%)"
+      },
+      "pensioner18kCapBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "monthlyCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "17999.99"
+          },
+          823
+        ],
+        "at": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "18000.00"
+          },
+          1337
+        ],
+        "after": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "18000.01"
+          },
+          1337
+        ],
+        "basis": "Art. 102.6.e vs 102.6.f (B05): Pensioner €18,000.00 cap cliff (€8.23 -> €13.37)"
+      },
+      "pensioner60kCapBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "monthlyCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "59999.99"
+          },
+          1337
+        ],
+        "at": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "60000.00"
+          },
+          1852
+        ],
+        "after": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "60000.01"
+          },
+          1852
+        ],
+        "basis": "Art. 102.6.f vs 102.6.g (B06): Pensioner €60,000.00 cap cliff (€13.37 -> €18.52)"
+      },
+      "pensioner100kRateCapBoundary": {
+        "field": "annualIncomeEur",
+        "outputId": "monthlyCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "99999.99"
+          },
+          1852
+        ],
+        "at": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "100000.00"
+          },
+          6175
+        ],
+        "after": [
+          {
+            "userCategory": "pensioner",
+            "annualIncomeEur": "100000.01"
+          },
+          6175
+        ],
+        "basis": "Art. 102.6.g vs 102.6.h (B07): Pensioner €100,000.00 cliff (10%/€18.52 -> 60%/€61.75)"
+      }
+    }
+  }
+}

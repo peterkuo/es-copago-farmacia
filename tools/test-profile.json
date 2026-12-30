@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "西班牙 2026 SNS 處方藥共付改革（RDL 11/2026 & RDL 12/2026 DF1，RDL 1/2015 Art. 102：在職 6 級 40%–60% 與月上限 €8.23/€18.52/€61.75、退休 4 級 €8.23/€13.37/€18.52/€61.75、cícero 每盒 €4.98 上限、MUFACE/ISFAS/MUGEJU 30%、獨立 ATEP 0% 與 DT única 過渡免付雙門檻）之西英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "es-copago-farmacia-2026",
+      "name": "輸入投保身分、年度 IRPF 課稅基礎、免付／過渡資格、一般處方藥、cícero 減額藥與獨立 ATEP 處方，即時試算 2026 月自付淨額、法定月上限與省下／可退超額並匯出 CSV／A4",
+      "sources": ["devices"],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見 2026 月自付淨額、法定共付率／月上限與四項關鍵指標",
+          "fallback": "保留完整數值輸入、四組情境預設與純文字複製區",
+          "reason": "西班牙 SNS 投保人於手機快速核對 2026 新制共付比例與月封頂退費"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，下拉選單不截斷，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 RDL 11/2026 級距、cícero 4.98€ 與自治區半年退費差額"
+        }
+      ]
+    }
+  ]
+}
