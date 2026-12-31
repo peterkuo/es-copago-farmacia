@@ -118,7 +118,8 @@ const messages = {
     csvDownloaded: 'CSV descargado',
     shareCopied: 'Enlace copiado',
     shareFailed: 'No se pudo copiar al portapapeles',
-    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán."
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    shareApp: "Compartir esta app"
   },
   en: {
     appTitle: 'Spain SNS Pharmacy Co-Payment',
@@ -237,7 +238,8 @@ const messages = {
     csvDownloaded: 'CSV downloaded',
     shareCopied: 'Link copied',
     shareFailed: 'Could not copy to clipboard',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 

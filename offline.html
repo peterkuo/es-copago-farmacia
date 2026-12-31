@@ -10,7 +10,7 @@
   <meta property="og:title" content="Copago Farmacéutico SNS y Topes Mensuales 2026 (España)">
   <meta property="og:description" content="Calculadora exacta en BigInt del copago farmacéutico SNS 2026 (RDL 11/2026 y 12/2026): porcentajes TSI, topes mensuales activos y pensionistas, cícero 4,98 € y ATEP 0% offline.">
   <title>Copago Farmacéutico SNS 2026 (España)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-mJuJ90iFVYQMukPH2YeOj0VzJGiVPSqjywQnbIlDuwg=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-bAlujOMwjdqgMLYLI6in7KdF3XZw5HsStZ4MCKlhCis=' 'sha256-6nNkeuQb5nKHVhXkMghlKMC+J5qgEQhTT/i63ZEXY8Q=' 'sha256-DneRp+9ElMHEgJWh4hinl82AGsHngLLPpeLN9BRSa2M='; style-src 'sha256-C+36zWuXAl5e3gwdTirQcf8SJCiTIm1M34xgp2fFU8c='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-zzpFO68MOdka+sD/gTGX02BIvhrX8sqvwxJ6+2WXy0E=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-bAlujOMwjdqgMLYLI6in7KdF3XZw5HsStZ4MCKlhCis=' 'sha256-6nNkeuQb5nKHVhXkMghlKMC+J5qgEQhTT/i63ZEXY8Q=' 'sha256-ZZDI2rPfWVACui/tZFYhncAS0UrcvnqqX4k6ETmTGXs='; style-src 'sha256-C+36zWuXAl5e3gwdTirQcf8SJCiTIm1M34xgp2fFU8c='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -916,6 +916,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -947,7 +948,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1070,7 +1071,8 @@ const messages = {
     csvDownloaded: 'CSV descargado',
     shareCopied: 'Enlace copiado',
     shareFailed: 'No se pudo copiar al portapapeles',
-    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán."
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    shareApp: "Compartir esta app"
   },
   en: {
     appTitle: 'Spain SNS Pharmacy Co-Payment',
@@ -1189,7 +1191,8 @@ const messages = {
     csvDownloaded: 'CSV downloaded',
     shareCopied: 'Link copied',
     shareFailed: 'Could not copy to clipboard',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -10018,6 +10021,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
